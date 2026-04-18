@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="shortcut icon" href="https://i.postimg.cc/8PvZBjPW/Screenshot-2026-02-09-223124.png" type="image/x-icon">
+
+  <!--
+  ╔═══════════════════════════════════════════════════════════════════╗
+  ║  All meta tags below are dynamically overwritten by JS            ║
+  ║  BEFORE any render, using document.write-safe attribute setting.  ║
+  ║  Google's JS-capable crawler will read the final values.          ║
+  ║  Product data is embedded in script.js (not fetched remotely).    ║
+  ╚═══════════════════════════════════════════════════════════════════╝
+  -->
+  <title>Product Details | Akuracia Healthcare</title>
+  <meta id="meta-desc"         name="description"        content="Pharmaceutical product details — Akuracia Healthcare Pvt. Ltd., Thane.">
+  <meta id="meta-keywords"     name="keywords"            content="akuracia healthcare, pharmaceutical supplement india">
+  <meta id="meta-robots"       name="robots"              content="index, follow">
+  <link id="link-canonical"    rel="canonical"            href="https://www.akuraciahealthcare.com/product-details.html">
+
+  <!-- OG -->
+  <meta id="og-title"          property="og:title"        content="Product | Akuracia Healthcare">
+  <meta id="og-desc"           property="og:description"  content="Pharmaceutical product details.">
+  <meta id="og-image"          property="og:image"        content="https://i.postimg.cc/8PvZBjPW/Screenshot-2026-02-09-223124.png">
+  <meta id="og-url"            property="og:url"          content="">
+  <meta                        property="og:type"         content="product">
+
+  <!-- Twitter -->
+  <meta id="tw-title"          name="twitter:title"       content="Product | Akuracia Healthcare">
+  <meta id="tw-desc"           name="twitter:description" content="Pharmaceutical product details.">
+  <meta id="tw-image"          name="twitter:image"       content="https://i.postimg.cc/8PvZBjPW/Screenshot-2026-02-09-223124.png">
+  <meta                        name="twitter:card"        content="summary_large_image">
+
+  <!-- Product Schema — filled by JS -->
+  <script type="application/ld+json" id="product-schema">{}</script>
+
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+  <style>
+    :root {
+      --ak-orange:   #ff6200;
+      --ak-yellow:   #ffc745;
+      --ak-gradient: linear-gradient(to right, #fdcf02, #ff6200);
+      --ak-dark:     #0d0d0d;
+      --ak-surface:  #f7f8fc;
+      --ak-border:   #ebebeb;
+      --ak-muted:    #6b7280;
+    }
+
+    /* ── Back bar ── */
+    .back-bar {
+      padding: 18px 5%;
+      background: #fff;
+      border-bottom: 1px solid var(--ak-border);
+      margin-top: 80px;
+    }
+    .back-link {
+      font-size: 13px;
+      color: var(--ak-muted);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--ak-dark); }
+
+    /* ── Main detail layout ── */
+    .detail-page {
+      background: #fff;
+      padding: 50px 5% 80px;
+      min-height: 70vh;
+    }
+    .detail-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: start;
+    }
+
+    /* ── Image panel ── */
+    .d-img-panel {
+      background: #fff;
+      border: 1px solid var(--ak-border);
+      border-radius: 20px;
+      padding: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 1;
+      position: sticky;
+      top: 100px;
+      overflow: hidden;
+    }
+    .d-img-panel img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    /* ── Content panel ── */
+    .d-content {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Breadcrumb */
+    .d-breadcrumb {
+      font-size: 12px;
+      color: var(--ak-muted);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .d-breadcrumb a { color: var(--ak-orange); text-decoration: none; }
+    .d-breadcrumb a:hover { text-decoration: underline; }
+
+    /* Category + badge */
+    .d-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .d-cat {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--ak-orange);
+      background: rgba(255,98,0,0.09);
+      border-radius: 100px;
+      padding: 4px 12px;
+    }
+    .d-badge {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #ffffff;
+      background: var(--ak-gradient);
+      border-radius: 100px;
+      padding: 4px 12px;
+    }
+
+    /* Title */
+    .d-title {
+      font-size: clamp(1.7rem, 3.5vw, 2.6rem);
+      font-weight: 700;
+      color: var(--ak-dark);
+      line-height: 1.15;
+      margin: 0 0 10px;
+      letter-spacing: -0.5px;
+    }
+
+    /* Composition */
+    .d-composition {
+      font-size: 13px;
+      color: var(--ak-muted);
+      font-style: italic;
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--ak-border);
+      line-height: 1.6;
+    }
+
+    /* Full description */
+    .d-desc {
+      font-size: 15px;
+      color: #374151;
+      line-height: 1.85;
+      margin: 0 0 28px;
+    }
+
+    /* Specs table */
+    .d-specs {
+      background: #fff;
+      border: 1px solid var(--ak-border);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 30px;
+    }
+    .d-specs-head {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--ak-muted);
+      padding: 14px 18px 10px;
+      border-bottom: 1px solid var(--ak-border);
+    }
+    .spec-row {
+      display: flex;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--ak-border);
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .spec-row:last-child { border-bottom: none; }
+    .spec-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ak-muted);
+      min-width: 110px;
+      flex-shrink: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .spec-value {
+      font-size: 13px;
+      color: var(--ak-dark);
+      line-height: 1.5;
+    }
+
+    /* CTAs */
+    .d-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn-enquire {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--ak-gradient);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 14px 28px;
+      border-radius: 100px;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .btn-enquire:hover { opacity: 0.88; transform: translateY(-2px); }
+    .btn-whatsapp-d {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: #00a800;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 14px 24px;
+      border-radius: 100px;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .btn-whatsapp-d:hover { opacity: 0.88; transform: translateY(-2px); }
+
+    /* ── Related products ── */
+    .related-section {
+      max-width: 1100px;
+      margin: 56px auto 0;
+      padding: 0 0 80px;
+    }
+    .related-section h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--ak-dark);
+      margin: 0 0 24px;
+      letter-spacing: -0.5px;
+    }
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 18px;
+    }
+    .rel-card {
+      background: #fff;
+      border: 1px solid var(--ak-border);
+      border-radius: 16px;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .rel-card:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+    .rel-img {
+      background: #f4f6fb;
+      aspect-ratio: 16/9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .rel-img img { width: 100%; height: 100%; object-fit: contain; }
+    .rel-body { padding: 12px 14px 14px; }
+    .rel-cat {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--ak-orange);
+      margin-bottom: 4px;
+    }
+    .rel-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ak-dark);
+      margin: 0 0 4px;
+      line-height: 1.3;
+    }
+    .rel-comp {
+      font-size: 10px;
+      color: var(--ak-muted);
+      font-style: italic;
+      line-height: 1.4;
+    }
+
+    /* ── State messages ── */
+    .state-msg {
+      text-align: center;
+      padding: 100px 20px;
+      color: var(--ak-muted);
+      font-size: 1rem;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .detail-inner { grid-template-columns: 1fr; gap: 28px; }
+      .d-img-panel { position: static; aspect-ratio: 4/3; }
+      .back-bar { padding: 14px 5%; }
+      .detail-page { padding: 28px 5% 60px; }
+      .related-section { padding: 0 0 60px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <header>
+    <nav>
+      <a href="./index.html" class="logo">
+        <img src="https://i.postimg.cc/8PvZBjPW/Screenshot-2026-02-09-223124.png" alt="Akuracia Healthcare" class="logo">
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="./index.html">Home</a></li>
+        <li><a href="./about.html">About</a></li>
+        <li><a href="./product.html">Products</a></li>
+        <li><a href="./team.html">Careers</a></li>
+        <li><a href="./contact.html">Contact us</a></li>
+      </ul>
+      <a href="tel:+919833647586" class="cta-button">
+        <i class="fa-solid fa-phone"></i> Get in touch
+      </a>
+      <div class="hamburger" id="hamburger">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </div>
+    </nav>
+  </header>
+
+  <!-- BACK BAR -->
+  <div class="back-bar">
+    <a href="./product.html" class="back-link">
+      <i class="fa-solid fa-arrow-left"></i> Back to All Products
+    </a>
+  </div>
+
+  <!-- DETAIL VIEW -->
+  <div class="detail-page">
+    <div id="detail-view">
+      <p class="state-msg">Loading product details…</p>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-card reveal-section">
+      <div class="footer-top">
+        <div class="footer-brand-area">
+          <div class="footer-logo">
+            <a href="./index.html" class="logo">
+              <img src="https://i.postimg.cc/8PvZBjPW/Screenshot-2026-02-09-223124.png" alt="Akuracia Healthcare" class="logo">
+            </a>
+          </div>
+          <div class="newsletter-wrap">
+            <p>Stay connected with wellness tips.</p>
+            <div class="social-icons-row">
+              <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+              <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+            </div>
+            <form class="footer-subscribe">
+              <input type="email" placeholder="Enter your email" required>
+              <button type="submit">Submit</button>
+            </form>
+          </div>
+        </div>
+        <div class="footer-links-grid">
+          <div class="link-group">
+            <h4>Company</h4>
+            <a href="./about.html">About Us</a>
+            <a href="./product.html">Products</a>
+            <a href="./team.html">Careers</a>
+          </div>
+          <div class="link-group office-col">
+            <h4>Our Office</h4>
+            <p class="address-text">
+              <strong>AKURACIA Headquarters</strong><br>
+              SHOP NO. 04. SIDDHESHWAR HEIGHTS CHS<br>
+              NEAR SIDDHESHWAR TALAO, PATIL WADI<br>
+              THANE WEST- 400602
+            </p>
+            <p class="contact-details">
+              <a href="tel:+919833647586">+91 9833647586</a>
+              <a href="mailto:info@akuraciahealthcare.com">info@akuraciahealthcare.com</a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="bottom-wrap">
+          <p>&copy; 2026 AKURACIA Groups, All rights reserved.</p>
+          <div class="legal-links"><a href="#">Privacy</a></div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp -->
+  <a href="https://wa.me/919833647586?text=Hello%20Akuracia%20Healthcare,%20I%20would%20like%20to%20inquire%20about%20your%20products."
+     class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Akuracia">
+    <i class="fa-brands fa-whatsapp"></i>
+    <span>Chat with AKURACIA</span>
+  </a>
+
+  
+
+  <!-- script.js must load first — it contains AKURACIA_PRODUCTS -->
+  <script src="script.js"></script>
+
+  <script>
+    /* ════════════════════════════════════════════════════════
+       PRODUCT DETAIL RENDERER
+       - Reads ?id= from URL
+       - Finds product in AKURACIA_PRODUCTS (local JS data)
+       - Updates ALL meta tags for SEO before rendering
+       - Injects Schema.org Product JSON-LD
+       - Renders related products
+    ════════════════════════════════════════════════════════ */
+
+    const params    = new URLSearchParams(window.location.search);
+    const productId = params.get('id');
+    const pageURL   = window.location.href;
+
+    function setMeta(id, attr, val) {
+      const el = document.getElementById(id);
+      if (el) {
+        if (attr === 'content') el.content = val;
+        else if (attr === 'href') el.href = val;
+        else el.setAttribute(attr, val);
+      }
+    }
+
+    function injectProductSchema(p) {
+      const schema = {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": p.title,
+        "image": p.imageURL,
+        "description": p.fullDetails,
+        "brand": { "@type": "Brand", "name": "Akuracia Healthcare Pvt. Ltd." },
+        "manufacturer": {
+          "@type": "Organization",
+          "name": "Akuracia Healthcare Pvt. Ltd.",
+          "url": "https://www.akuraciahealthcare.com"
+        },
+        "category": p.category,
+        "additionalProperty": [
+          { "@type": "PropertyValue", "name": "Composition",  "value": p.composition },
+          { "@type": "PropertyValue", "name": "Pack Size",    "value": p.packSize },
+          { "@type": "PropertyValue", "name": "Storage",      "value": p.storage }
+        ],
+        "offers": {
+          "@type": "Offer",
+          "url": pageURL,
+          "priceCurrency": "INR",
+          "availability": "https://schema.org/InStock",
+          "seller": { "@type": "Organization", "name": "Akuracia Healthcare Pvt. Ltd." }
+        }
+      };
+      document.getElementById('product-schema').textContent = JSON.stringify(schema, null, 2);
+    }
+
+    function renderRelated(currentId, category) {
+      const related = AKURACIA_PRODUCTS
+        .filter(p => p.id !== currentId && p.category === category)
+        .slice(0, 4);
+
+      if (related.length === 0) return '';
+
+      const cards = related.map(p => `
+        <a href="product-details.html?id=${p.id}" class="rel-card"
+           aria-label="${p.title}">
+          <div class="rel-img">
+            <img src="${p.imageURL}" alt="${p.title}" loading="lazy">
+          </div>
+          <div class="rel-body">
+            <p class="rel-cat">${p.category}</p>
+            <h3 class="rel-title">${p.title}</h3>
+            <p class="rel-comp">${p.composition}</p>
+          </div>
+        </a>`).join('');
+
+      return `
+        <div class="related-section">
+          <h2>Related Products</h2>
+          <div class="related-grid">${cards}</div>
+        </div>`;
+    }
+
+    function renderProduct() {
+      const view = document.getElementById('detail-view');
+
+      if (!productId) {
+        view.innerHTML = "<p class='state-msg'>No product selected. <a href='./product.html'>Browse all products →</a></p>";
+        return;
+      }
+
+      const p = getProductById(productId);
+
+      if (!p) {
+        view.innerHTML = "<p class='state-msg'>Product not found. <a href='./product.html'>Browse all products →</a></p>";
+        return;
+      }
+
+      /* ── Update document title ── */
+      document.title = p.seoTitle;
+
+      /* ── Update all meta tags ── */
+      setMeta('meta-desc',      'content', p.seoDesc);
+      setMeta('meta-keywords',  'content', p.keywords);
+      setMeta('link-canonical', 'href',    `https://www.akuraciahealthcare.com/product-details.html?id=${p.id}`);
+      setMeta('og-title',       'content', p.seoTitle);
+      setMeta('og-desc',        'content', p.seoDesc);
+      setMeta('og-image',       'content', p.imageURL);
+      setMeta('og-url',         'content', pageURL);
+      setMeta('tw-title',       'content', p.seoTitle);
+      setMeta('tw-desc',        'content', p.seoDesc);
+      setMeta('tw-image',       'content', p.imageURL);
+
+      /* ── Inject Product Schema ── */
+      injectProductSchema(p);
+
+      /* ── Render ── */
+      const waMsg = encodeURIComponent(`Hello Akuracia Healthcare, I would like to enquire about ${p.title}.`);
+
+      view.innerHTML = `
+        <div class="detail-inner" itemscope itemtype="https://schema.org/Product">
+
+          <!-- IMAGE -->
+          <div class="d-img-panel">
+            <img src="${p.imageURL}"
+                 alt="${p.title} — Akuracia Healthcare"
+                 itemprop="image"
+                 width="480" height="480">
+          </div>
+
+          <!-- CONTENT -->
+          <div class="d-content">
+
+            <!-- Breadcrumb -->
+            <nav class="d-breadcrumb" aria-label="breadcrumb">
+              <a href="./index.html">Home</a>
+              <span>›</span>
+              <a href="./product.html">Products</a>
+              <span>›</span>
+              <span>${p.category}</span>
+              <span>›</span>
+              <span>${p.title}</span>
+            </nav>
+
+            <!-- Category + badge -->
+            <div class="d-meta-row">
+              <span class="d-cat">${p.category}</span>
+              <span class="d-badge">${p.badge}</span>
+            </div>
+
+            <!-- Title -->
+            <h1 class="d-title" itemprop="name">${p.title}</h1>
+
+            <!-- Composition -->
+            <p class="d-composition">
+              <strong>Composition:</strong> <span itemprop="description">${p.composition}</span>
+            </p>
+
+            <!-- Full description -->
+            <p class="d-desc">${p.fullDetails}</p>
+
+            <!-- Specs -->
+            <div class="d-specs">
+              <p class="d-specs-head">Product Specifications</p>
+              <div class="spec-row">
+                <span class="spec-label">Pack Size</span>
+                <span class="spec-value">${p.packSize}</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label">Storage</span>
+                <span class="spec-value">${p.storage}</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label">Manufacturer</span>
+                <span class="spec-value" itemprop="brand">Akuracia Healthcare Pvt. Ltd.</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label">Availability</span>
+                <span class="spec-value">Available via Authorised Distributors</span>
+              </div>
+            </div>
+
+            <!-- CTAs -->
+            <div class="d-actions">
+              <a href="./contact.html?subject=Inquiry about ${encodeURIComponent(p.title)}"
+                 class="btn-enquire">
+                <i class="fa-solid fa-envelope"></i> Enquire Now
+              </a>
+              <a href="https://wa.me/919833647586?text=${waMsg}"
+                 class="btn-whatsapp-d"
+                 target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-whatsapp"></i> WhatsApp
+              </a>
+            </div>
+
+          </div>
+        </div>
+
+        ${renderRelated(p.id, p.category)}
+      `;
+    }
+
+    renderProduct();
+  </script>
+
+</body>
+</html>
